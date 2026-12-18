@@ -89,14 +89,21 @@ public class CeresSearch {
 		int rows = ceres.size();
 		int cols = ceres.get(0).size();
 
+		//loops through every letter in the word
 		for (int k = 0; k < word.size(); k++) {
+			//calculates row index where the letter should be
 			int nr = i + k * dir[0];
+
+			//calculates column index where the letter should be
 			int nc = j + k * dir[1];
-			
+
+			//checks if letter isn't in correct spot
 			if (nr < 0 || nr >= rows || nc < 0 || nc >= cols || !ceres.get(nr).get(nc).equals(word.get(k))) {
 				return false;
 			}
 		}
+
+		//returns true if letter is in correct spot
 		return true;
 	}
 
