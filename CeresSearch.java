@@ -20,11 +20,29 @@ public class CeresSearch {
 		    ArrayList<String> charArray = new ArrayList<>(Arrays.asList(chars));
 		    ceres.add(charArray);
 		}
-		System.out.println("Ceres Is:");		
+		
+		
+		ArrayList<Integer> cols = new ArrayList<Integer>();
+		
+		for(int i = 0; i < ceres.get(0).size(); i++) {
+			cols.add(i);
+		}
+		
+		System.out.println("Ceres Is:");
+		
+		
 		for(int i = 0; i < ceres.size(); i++) {
+			if(i == 0) {
+				System.out.print("   ");
+				for(int col : cols) {
+					System.out.print(col + "  ");
+				}
+				System.out.println();
+			}
 			System.out.println( i + " " + ceres.get(i));
 		}
 		
+		System.out.println();
 		System.out.println("Enter your Word Here: ");
 		ArrayList<String> word = new ArrayList<String>();
 		
@@ -38,6 +56,7 @@ public class CeresSearch {
 		}
 		
 		System.out.println("Word is: " + word);
+		
 		
 		System.out.println("Your word has been found in the Ceres " + wordCount(ceres, word) + " times!");
 		
@@ -70,22 +89,16 @@ public class CeresSearch {
 		int rows = ceres.size();
 		int cols = ceres.get(0).size();
 
-		// loops through every letter in the word
 		for (int k = 0; k < word.size(); k++) {
-			//row coordinate expected for the letter
 			int nr = i + k * dir[0];
-			//column coordinate expected for the letter
 			int nc = j + k * dir[1];
-
-			//checks if letter isn't in correct spot
+			
 			if (nr < 0 || nr >= rows || nc < 0 || nc >= cols || !ceres.get(nr).get(nc).equals(word.get(k))) {
 				return false;
 			}
 		}
-		// returns true if all letters are in correct spot
 		return true;
 	}
 
 
 }
-
