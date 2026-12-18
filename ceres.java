@@ -39,13 +39,9 @@ public class CeresSearch {
 		
 		System.out.println("Word is: " + word);
 		
-		
 		System.out.println("Your word has been found in the Ceres " + wordCount(ceres, word) + " times!");
 		
 	}
-	
-	
-	
 	
 	public static int wordCount(ArrayList<ArrayList<String>> ceres, ArrayList<String> word) {
 		if (ceres.isEmpty() || word.isEmpty()) {
@@ -74,14 +70,19 @@ public class CeresSearch {
 		int rows = ceres.size();
 		int cols = ceres.get(0).size();
 
+		// loops through every letter in the word
 		for (int k = 0; k < word.size(); k++) {
+			//row coordinate expected for the letter
 			int nr = i + k * dir[0];
+			//column coordinate expected for the letter
 			int nc = j + k * dir[1];
-			
+
+			//checks if letter isn't in correct spot
 			if (nr < 0 || nr >= rows || nc < 0 || nc >= cols || !ceres.get(nr).get(nc).equals(word.get(k))) {
 				return false;
 			}
 		}
+		// returns true if all letters are in correct spot
 		return true;
 	}
 
